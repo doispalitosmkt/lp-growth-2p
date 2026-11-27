@@ -27,7 +27,7 @@ Abrir o arquivo HTML diretamente não é recomendado porque alguns recursos do n
 
 As imagens em `assets/img` são servidas pelo próprio GitHub Pages. As bandeiras, a foto do Aramis no BNI e os selos vêm do site da 2P. A seção de sites mostra o projeto da Expertise Group. As fotos dos cases vêm do portfólio da Miss Milú e da página da AKO Odonto.
 
-Os resultados transcritos da pasta de cases da agência são do levantamento de agosto de 2026. A comparação de custo por lead da Miss Milú abrange 30 dias. Os agendamentos da AKO foram informados pela clínica na reunião mensal.
+Os resultados são do levantamento de agosto de 2026 na pasta de cases da agência. No registro da Miss Milú de 26 de agosto, cada conversa custou R$ 6,52 na Imagem 1 e R$ 3,39 na Imagem 3, uma redução de 48% após arredondamento. Os agendamentos da AKO foram informados pela clínica na reunião mensal.
 
 ## Formulário publicado
 
