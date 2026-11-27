@@ -1,5 +1,5 @@
 window.LP_CONFIG = Object.freeze({
-  previewMode: true,
+  previewMode: false,
   gtmContainerId: "GTM-KLSL6ZL",
   consentStorageKey: "lp_growth_consent_v1",
   googleReviews: Object.freeze({

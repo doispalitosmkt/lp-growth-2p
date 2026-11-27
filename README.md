@@ -1,6 +1,6 @@
 # LP de Growth Marketing da 2P
 
-Landing page estática para revisão local. Não há framework, processo de build ou envio real de leads nesta primeira versão.
+A landing page estática é publicada pelo GitHub Actions a cada push em `main`. [Abrir no GitHub Pages](https://doispalitosmkt.github.io/lp-growth-2p/).
 
 ## Como abrir
 
@@ -19,34 +19,23 @@ Abrir o arquivo HTML diretamente não é recomendado porque alguns recursos do n
 
 1. `index.html`: estrutura, conteúdo, formulário e pontos de integração.
 2. `assets/css/landing.css`: layout e ajustes visuais da LP.
-3. `assets/js/config.js`: modo de prévia, avaliações do Google, GTM e estado das integrações RD Station.
+3. `assets/js/config.js` configura o WhatsApp, as avaliações do Google, o GTM, o modo de prévia e a integração opcional com o RD Station.
 4. `assets/js/main.js`: validação, consentimento, tracking e controles das avaliações.
 5. `assets/bit-system`: runtime, fontes, logo e ícones locais do Bit System.
 
-## Imagens
+## Imagens e cases
 
-As 12 fotografias da LP vêm do Unsplash (licença Unsplash: uso comercial livre, sem atribuição obrigatória) e são servidas por hotlink do CDN `images.unsplash.com`, com `srcset` responsivo e `loading="lazy"` abaixo da dobra. Os IDs de cada foto estão listados em um comentário no `<head>` de `index.html`.
+As imagens em `assets/img` são servidas pelo próprio GitHub Pages. As bandeiras, a foto do Aramis no BNI e os selos vêm do site da 2P. A seção de sites mostra o projeto da Expertise Group. As fotos dos cases vêm do portfólio da Miss Milú e da página da AKO Odonto.
 
-O tratamento visual (moldura, tint roxo/neon e scanlines) é feito em CSS pela classe `.photo-frame`, então qualquer foto pode ser trocada apenas substituindo o `src`/`srcset`.
+Os resultados transcritos da pasta de cases da agência são do levantamento de agosto de 2026. A comparação de custo por lead da Miss Milú abrange 30 dias. Os agendamentos da AKO foram informados pela clínica na reunião mensal.
 
-Antes de publicar, recomenda-se baixar as fotos para `assets/img/` e apontar os `src` para os arquivos locais, eliminando a dependência de um CDN de terceiros e a requisição externa feita pelo navegador do visitante.
+## Formulário publicado
 
-## Modo de prévia
-
-`previewMode` começa como `true` em `assets/js/config.js`.
-
-Nesse modo:
-
-1. os três cases demonstrativos com dados fictícios ficam visíveis;
-2. o formulário valida os campos, mas não envia dados;
-3. `form_submit` não é disparado;
-4. o WhatsApp abre com uma mensagem preenchida, mas o envio continua dependendo da confirmação do usuário no aplicativo.
-
-Os cases demonstrativos incluem segmentos, períodos, narrativas e resultados inventados apenas para validar o formato visual. Antes de publicar, substitua todo esse conteúdo por dados aprovados e altere `previewMode` para `false`. Conteúdo demonstrativo não será mostrado com esse valor.
+O formulário valida os campos e abre a conversa no WhatsApp com a mensagem preenchida para revisão e envio pelo visitante. A configuração publicada usa `previewMode: false` e `rdStation.form.enabled: false`. A página exibe um link de contato direto para quem acessa sem JavaScript.
 
 ## Integração do formulário RD Station
 
-1. Crie no RD Station um formulário com os mesmos campos apresentados na prévia, incluindo o campo obrigatório de WhatsApp.
+1. Crie no RD Station um formulário com os mesmos campos apresentados no formulário local, incluindo o campo obrigatório de WhatsApp.
 2. Cole o código oficial gerado dentro de `#rd-form-mount`, no final da seção de diagnóstico em `index.html`.
 3. Mantenha os scripts oficiais com carregamento assíncrono sempre que o snippet permitir.
 4. Altere `rdStation.form.enabled` para `true` em `assets/js/config.js`.
@@ -108,13 +97,6 @@ Eventos disponíveis no `dataLayer`:
 
 Nenhum evento do `dataLayer` recebe nome, email, WhatsApp, empresa ou outro dado digitado no formulário. Esses dados aparecem somente no formulário do RD Station e na mensagem codificada no link do WhatsApp, conforme a ação solicitada pelo usuário.
 
-## Checklist antes de publicar
+## Verificação da publicação
 
-1. Substituir todos os cases demonstrativos por nomes, períodos, métricas, fontes e depoimentos aprovados.
-2. Testar uma conversão real no RD Station e confirmar a entrada na automação.
-3. Confirmar que `form_submit` aparece uma única vez no modo de prévia do GTM.
-4. Confirmar o mapeamento dos campos do formulário RD em `whatsapp.fieldSelectors`.
-5. Testar a abertura do WhatsApp em celular e desktop, incluindo bloqueio de nova aba.
-6. Revisar telefone, email, CNPJ e política de privacidade.
-7. Alterar `previewMode` para `false`.
-8. Validar a página em celular, tablet e desktop.
+O workflow `.github/workflows/pages.yml` publica os arquivos estáticos da branch `main`. Confira o resultado na aba Actions e abra a página publicada. Verifique os campos do formulário, o link do WhatsApp, o consentimento e o carrossel de avaliações em celular e desktop.

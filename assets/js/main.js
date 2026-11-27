@@ -365,7 +365,8 @@
       return false;
     }
 
-    if (whatsappOpenedForms.has(form)) {
+    const nativeForm = form === activeRdForm;
+    if (nativeForm && whatsappOpenedForms.has(form)) {
       return true;
     }
 
@@ -387,7 +388,9 @@
     }
 
     whatsappWindow.opener = null;
-    whatsappOpenedForms.add(form);
+    if (nativeForm) {
+      whatsappOpenedForms.add(form);
+    }
     pushEvent("open_whatsapp_diagnostico", {
       form_name: "diagnostico_comercial",
       open_source: source || "form_submit"
@@ -395,7 +398,7 @@
     return true;
   }
 
-  function setupPreviewForm() {
+  function setupDiagnosticForm() {
     const form = document.querySelector("[data-preview-form]");
 
     if (!form) {
@@ -441,17 +444,13 @@
         return;
       }
 
-      if (!previewMode && rdFormConfig.enabled !== true) {
-        setFormStatus("o envio está indisponível até a integração do RD Station ser ativada.", "error");
-        return;
-      }
-
-      const whatsappOpened = openWhatsappForForm(form, "preview_form");
+      const whatsappOpened = openWhatsappForForm(form, previewMode ? "preview_form" : "diagnostico_form");
 
       if (whatsappOpened) {
-        setFormStatus("prévia validada. nenhum lead foi enviado ao RD Station. o WhatsApp foi aberto com a mensagem pronta.", "info");
+        setFormStatus("Revise a mensagem no WhatsApp e toque em enviar para falar com a 2P.", "info");
       }
     });
+    form.hidden = false;
   }
 
   function wireNativeRdForm(form) {
@@ -482,27 +481,28 @@
       return;
     }
 
-    const previewForm = document.querySelector("[data-preview-form]");
+    const localForm = document.querySelector("[data-preview-form]");
     const previewNotice = document.querySelector("[data-preview-notice]");
     const mount = document.querySelector(rdFormConfig.mountSelector || "#rd-form-mount");
 
-    if (previewForm) {
-      previewForm.hidden = true;
-    }
-    if (previewNotice) {
-      previewNotice.hidden = true;
-    }
     if (!mount) {
-      setFormStatus("o ponto de montagem do formulário RD Station não foi encontrado.", "error");
       return;
     }
 
-    mount.hidden = false;
-    mount.querySelectorAll("form").forEach(wireNativeRdForm);
+    function syncNativeForms() {
+      const forms = mount.querySelectorAll("form");
+      if (localForm) {
+        localForm.hidden = forms.length > 0;
+      }
+      if (previewNotice) {
+        previewNotice.hidden = forms.length > 0 || !previewMode;
+      }
+      forms.forEach(wireNativeRdForm);
+    }
 
-    const observer = new MutationObserver(function () {
-      mount.querySelectorAll("form").forEach(wireNativeRdForm);
-    });
+    mount.hidden = false;
+    syncNativeForms();
+    const observer = new MutationObserver(syncNativeForms);
     observer.observe(mount, { childList: true, subtree: true });
   }
 
@@ -714,7 +714,7 @@
   runSetup("consent banner", setupConsentBanner);
   runSetup("primary CTA observer", setupPrimaryCtaObserver);
   runSetup("CTA tracking", setupDiagnosticCtaTracking);
-  runSetup("preview form", setupPreviewForm);
+  runSetup("diagnostic form", setupDiagnosticForm);
   runSetup("native RD form", setupNativeRdForm);
   runSetup("privacy modal", setupPrivacyModal);
 })();
