@@ -346,14 +346,14 @@
     }
 
     const message = [
-      "Olá, equipe 2P! Quero agendar um diagnóstico comercial.",
+      "Olá, equipe 2P! Gostaria de solicitar um diagnóstico gratuito.",
       "",
       "Nome: " + lead.name,
       "Email: " + lead.email,
       "WhatsApp: " + lead.whatsapp,
       "Empresa: " + lead.company,
       "Cargo: " + lead.role,
-      "Investimento mensal em mídia: " + lead.investment,
+      "Investimento mensal em mídia (R$): " + lead.investment,
       "Desafio: " + lead.challenge
     ].join("\n");
 

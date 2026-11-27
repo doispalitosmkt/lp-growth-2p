@@ -831,9 +831,8 @@ select.input {
   }
 
   .nav-cta {
-    max-width: 47vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    text-align: center;
   }
 
   .cycle-return {
@@ -1334,7 +1333,6 @@ select.input {
 
 .google-proof-summary p,
 .google-review-status,
-.google-review-card time,
 .google-review-label,
 .google-review-empty {
   font-family: var(--font-mono);
@@ -1470,14 +1468,6 @@ select.input {
   line-height: var(--lh-normal);
 }
 
-.google-review-card time {
-  display: block;
-  margin-top: var(--space-1);
-  color: var(--color-text-subtle);
-  letter-spacing: normal;
-  text-transform: lowercase;
-}
-
 .google-review-stars {
   width: 7.5rem;
   height: 1.5rem;
@@ -1595,7 +1585,6 @@ select.input {
 
 .field-help,
 .field-error,
-.google-review-card time,
 .google-review-label,
 .google-review-empty,
 .google-review-status,
@@ -1976,6 +1965,7 @@ select.input {
 .case-result strong {
   color: var(--neon-500);
   font: 400 clamp(3.4rem, 6vw, 5.7rem)/.9 var(--font-pixel);
+  white-space: nowrap;
   vertical-align: -.06em;
 }
 .client-copy small {
@@ -2049,6 +2039,7 @@ select.input {
 }
 .diagnostic-panel {
   min-width: 0;
+  container-type: inline-size;
   padding: clamp(1rem, 2vw, 1.65rem);
   background: var(--color-bg);
   border: 1px solid var(--color-border-strong);
@@ -2060,6 +2051,11 @@ select.input {
 }
 .diagnostic-form .form-field--full {
   grid-column: 1 / -1;
+}
+@container (max-width: 32rem) {
+  .diagnostic-form .form-field:has(select) {
+    grid-column: 1 / -1;
+  }
 }
 .diagnostic-form .label {
   margin: 0 0 .3rem;

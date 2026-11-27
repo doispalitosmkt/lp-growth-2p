@@ -6,7 +6,7 @@ window.LP_CONFIG = Object.freeze({
     rating: "5,0",
     count: 26,
     sourceUrl: "https://maps.app.goo.gl/vwS8DPEbdBiieFR76",
-    updatedAt: "05 de agosto de 2026"
+    updatedAt: "5 de agosto de 2026"
   }),
   rdStation: Object.freeze({
     form: Object.freeze({

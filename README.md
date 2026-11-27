@@ -27,7 +27,9 @@ Abrir o arquivo HTML diretamente não é recomendado porque alguns recursos do n
 
 As imagens em `assets/img` são servidas pelo próprio GitHub Pages. As bandeiras, a foto do Aramis no BNI e os selos vêm do site da 2P. A seção de sites mostra o projeto da Expertise Group. As fotos dos cases vêm do portfólio da Miss Milú e da página da AKO Odonto.
 
-Os resultados são do levantamento de agosto de 2026 na pasta de cases da agência. No registro da Miss Milú de 26 de agosto, cada conversa custou R$ 6,52 na Imagem 1 e R$ 3,39 na Imagem 3, uma redução de 48% após arredondamento. Os agendamentos da AKO foram informados pela clínica na reunião mensal.
+No registro da Miss Milú de 26 de agosto de 2026, a Imagem 3 gerou 30 conversas a R$ 3,39 cada. Na Imagem 1 foram 6 conversas a R$ 6,52 cada. Com os custos exibidos em centavos, a diferença relativa entre os dois anúncios é de cerca de 48%. O carrossel gerou 63 conversas a R$ 2,55 cada.
+
+Na reunião de 27 de agosto de 2026, a AKO relatou 61 agendamentos, com 27 comparecimentos, 24 faltas e 10 consultas ainda agendadas. A clínica também relatou possíveis lacunas no registro das 115 mensagens do WhatsApp.
 
 ## Formulário publicado
 
@@ -61,7 +63,7 @@ O número comercial fica centralizado em `whatsapp.destinationPhone`, dentro de 
 
 Depois que os campos obrigatórios são validados, a página monta um link `wa.me` com nome, email, WhatsApp, empresa, cargo, investimento mensal em mídia e desafio. O link abre em uma nova aba, com a mensagem pronta. O usuário ainda precisa confirmar o envio no WhatsApp.
 
-Quando o formulário nativo do RD Station for adicionado, ajuste `whatsapp.fieldSelectors` em `assets/js/config.js` para os seletores reais gerados pelo RD. A abertura ocorre no evento de envio do formulário, sem impedir o processamento normal do RD Station. O callback `rdFormSuccess` continua sendo a confirmação oficial da conversão.
+Quando o formulário nativo do RD Station for adicionado, ajuste `whatsapp.fieldSelectors` em `assets/js/config.js` para os seletores reais gerados pelo RD. O evento `open_whatsapp_diagnostico` registra a abertura do WhatsApp. O callback `rdFormSuccess` confirma o recebimento do formulário pelo RD Station. O agendamento depende da confirmação de data e horário pela equipe comercial.
 
 Se o navegador bloquear a nova aba, a mensagem de status exibirá um link manual com o mesmo conteúdo preenchido.
 
@@ -71,7 +73,7 @@ Os links do formulário, rodapé e aviso de mensuração abrem a política em um
 
 ## Avaliações do Google
 
-A prova social inclui uma fotografia estática das 26 avaliações públicas consultadas em 5 de agosto de 2026. Os textos, atributos, autores e datas estão no HTML para permanecerem acessíveis mesmo sem JavaScript.
+A seção reúne as 26 avaliações públicas consultadas em 5 de agosto de 2026. Os textos, atributos, autores e a data da consulta estão disponíveis no HTML.
 
 Nota, quantidade, fonte e data de atualização ficam em `googleReviews`, dentro de `assets/js/config.js`. A atualização é manual. A página não usa API, chave ou carregamento remoto do Google.
 
